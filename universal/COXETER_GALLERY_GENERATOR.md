@@ -1,0 +1,19 @@
+# Coxeter gallery generator audit
+
+Executed locally against the unchanged reviewed 50-atomic-edge atlas and the two earlier common F4 projection witnesses. No per-state fitting. Reproduction archive contains the executed script, JSON, summary and all dependencies. CI not run; this commit records the results, not the full implementation.
+
+## Exact quotient structure
+
+Construct W(F4) as permutations of all 48 signed roots with standard simple reflections e2-e3, e3-e4, e4, (e1-e2-e3-e4)/2. BFS gives 1152 elements. The stabilizer of e1 has 48 elements (B3); each of the 24 short roots has a unique minimum-length representative. Length generating polynomial is (1+t^4)(1+t+...+t^11). Lengths 0..3 and 12..15 occur once; lengths 4..11 occur twice. Thus another natural 8+16 partition exists by length multiplicity, but it is NOT the Q8 vs half-sign partition: Q8 lengths are 0,15,5,10,6,9,7,8; intersection with the eight singleton-length states has size two.
+
+The inversion set N(w)={positive roots sent negative by w} uses only 15 distinct positive roots across the minimal representatives; N(w^-1) uses all 24. Verified a chain of 16 nested N(w), lengths 0..15. The longest strict inclusion chain of distinct fixed-position rune masks has length 3. Therefore any injective monotone union readout of N(w) is impossible. A fixed affine XOR readout of N(w) has affine rank at most 15, whereas the fixed-position rune atlas has affine rank 21. These bounds do not apply to arbitrary nonlinear readout, nor automatically to N(w^-1).
+
+Every one of the 24 rune masks has a distinct sorted Hamming distance profile to the entire set of masks. Hence no nontrivial isometry of that finite metric space permutes the glyphs; in particular a single transitive orbit under coordinate permutations and XOR translations of the 50-bit edge masks cannot be the atlas. This is a fixed-position result, not a proof about general spatial transformations.
+
+## Trace experiment
+
+For minimal representatives use all reduced galleries (union) or a single lexicographically minimal reduced word under each of 24 generator orders. Track the moving anchor or ordered coordinate frame. Record chords between successive positions; combine by union or XOR. Also test both inversion conventions, represented by all actual shell edges parallel to the selected root. 100 rule/order combinations, 48 orientations fixing anchor, two prior projections, three fixed readouts (angle, extended line, finite segment), two readout accumulation conventions, nine base-mask variants (none; union/XOR with the anchor antipodal chord; union/XOR with each of the three full-height vertical masts of the lattice). 518400 parameter cases, not necessarily distinct functions. The added lattice mast is an explicit extra assumption and can trivially generate Isa at identity.
+
+Results: 1800 cases give 24 distinct masks, 1200 also have full height for every mask. In the latter class maximum distinct atlas matches is one (Isa), even modulo horizontal translations and horizontal/vertical reflections. Across all cases maximum is three equivalent forms: e.g. Isa, Laguz, Nauthiz with extended-line readout; this series has only 15 distinct outputs and 20 full-height outputs. The initial 172800 cases without the added lattice mast had zero 24-distinct full-height series. Finite segment readout yields at most Isa with the added mast. No generator found.
+
+The group enumeration, inversion-set cardinalities and mask comparisons are exact. The projection readout uses inherited numerical tolerances; no exact 4D glyph incidence is established. The audit uses coordinate frame trajectories, not every possible flag or all nonlinear oriented cancellation rules. The two tested projections were selected in earlier research, not independent historical evidence.
